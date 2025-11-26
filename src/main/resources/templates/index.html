@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>じゃんけんゲーム</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; box-shadow: 2px 2px 12px rgba(0,0,0,0.1); }
+        .message { font-size: 1.2em; margin-bottom: 20px; color: #333; }
+        .result { font-size: 1.5em; font-weight: bold; margin-top: 20px; color: #007bff; }
+        button { padding: 10px 20px; margin: 5px; font-size: 1em; cursor: pointer; border: none; border-radius: 5px; background-color: #28a745; color: white; }
+        button:hover { background-color: #218838; }
+        .hands-display { margin-top: 15px; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>じゃんけんゲーム</h1>
+
+        <p class="message" th:text="${message}"></p>
+
+        <form th:action="@{/janken}" method="post">
+            <button type="submit" name="playerChoice" value="1">グー</button>
+            <button type="submit" name="playerChoice" value="2">チョキ</button>
+            <button type="submit" name="playerChoice" value="3">パー</button>
+        </form>
+
+        <div th:if="${playerHand != null}" class="hands-display">
+            <p>あなたの手: <span th:text="${playerHand}"></span></p>
+            <p>コンピュータの手: <span th:text="${computerHand}"></span></p>
+        </div>
+        <div th:if="${result != null}" class="result">
+            結果: <span th:text="${result}"></span>
+        </div>
+    </div>
+</body>
+</html>
